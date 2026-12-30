@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" manifest="cache.appcache">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4 Pro | 14.04</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;color:#ecf6ff;background:#081323}body{padding:5vh 5vw}main{max-width:780px;margin:0 auto;padding:30px 38px;border:1px solid #294b73;border-radius:14px;background:#101d30}header{border-bottom:1px solid #294b73;padding-bottom:18px;margin-bottom:22px}.eyebrow{color:#63b8ff;font-size:13px;font-weight:bold;letter-spacing:2px;margin:0 0 8px}h1{font-size:42px;margin:0 0 6px}.sub{color:#b2c2d8;margin:0;font-size:18px}.status-grid{width:100%;border-collapse:collapse;margin:0 0 22px}.status-grid td{border-bottom:1px solid #223953;padding:10px 0;font-size:18px}.status-grid td+td{text-align:right;padding-left:10px}.lbl{color:#aabbd0}.val{color:#edf6ff;font-weight:bold}.val.ok,.ok{color:#82e5b3}.val.err,.err{color:#ff9797}.val.warn,.warn{color:#ffd48c}.dim{color:#b4c5d9}.btn{margin:8px 0 0;width:100%;border:2px solid #63b8ff;border-radius:9px;background:#134c87;color:white;font:bold 26px Arial;padding:19px 12px;cursor:pointer}.btn:focus{outline:3px solid #effaff;background:#1a69b8}.btn:disabled{opacity:.45}.ptitle{font-size:18px;font-weight:bold;margin:8px 0;color:#c7def8}.selection-note{margin:0 0 12px;font-size:15px}.warning{margin:18px 0 0;padding:12px 14px;border-left:3px solid #deb65b;background:#2b271d;color:#f4d99f;font-size:15px;line-height:1.5}footer{font-size:13px;color:#a2b4ce;line-height:1.5;margin:18px 0 0}.hidden,.model-row{display:none!important}[hidden]{display:none!important}
+@media(max-width:500px){body{padding:10px}main{padding:20px}h1{font-size:34px}.status-grid td{font-size:16px}.btn{font-size:20px}}
+</style>
+</head>
+<body><main>
+<header><p class="eyebrow">PS4 PRO · FIRMWARE 14.04</p><h1>GoldHEN 19.3</h1><p class="sub">PS4 Pro edition</p></header>
+<table class="status-grid" aria-live="polite"><tr><td class="lbl">Detected firmware</td><td id="v-fw" class="val">Detecting...</td></tr><tr><td class="lbl">Compatibility</td><td id="v-sup" class="val">—</td></tr><tr><td class="lbl">Loader</td><td id="v-st" class="val">Checking firmware...</td></tr><tr><td class="lbl">Offline cache</td><td id="v-cache" class="val">—</td></tr></table>
+<div class="hidden"><select id="fw-select"><option selected value="14.04">14.04</option></select><span id="v-selected">14.04</span><div id="model-row"><button class="model-choice" data-model="pro" aria-pressed="true" type="button">Pro</button></div><div id="pro-dmem-card" hidden></div></div>
+<p class="selection-note dim" id="selection-note">Checking the installed firmware.</p>
+<div id="picker" style="display:none" aria-live="polite"><div class="ptitle" id="picker-title"></div><div id="btn-container"></div></div><div id="note" aria-live="polite"></div>
+<p class="warning">For your own PS4 Pro on firmware 14.04 only. The browser checks firmware, not the physical console model. The original host warns that launching may interrupt video or the browser and may require a restart. Do not use on a Fat or Slim console.</p>
+<footer>Adapted from the supplied Big Megoo / B33 GOLDHEN host. Original loader and binaries retained. GoldHEN and original research credits remain in the archive.</footer>
+</main><script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    function set(id, txt, cls) {
+        var e = $(id);
+        if (e) {
+            e.textContent = txt;
+            e.className = "val" + (cls ? " " + cls : "");
+        }
+    }
+    function setState(t, c) {
+        var cls = c === "warn" ? "warn" : c === "bad" ? "err" : c === "ok" ? "ok" : "";
+        set("v-st", t, cls);
+    }
+    function setCache(t, ok) {
+        set("v-cache", t, ok ? "ok" : "dim");
+    }
+
+    var params = new URLSearchParams(location.search);
+    var yearNode = $("year"); if (yearNode) yearNode.textContent = new Date().getFullYear();
+    var SUPPORTED = { 1404: 1 };
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    }
+
+    var supported = key === "14.04" && fwnum !== null && SUPPORTED[fwnum] === 1;
+    var fwSelect = $("fw-select");
+    var firmwareOptions = ["14.04"];
+    var savedFirmware = null;
+    try { savedFirmware = localStorage.getItem("b33-goldhen-firmware"); } catch (e) {}
+    if (key && firmwareOptions.indexOf(key) !== -1) fwSelect.value = key;
+    else if (savedFirmware && firmwareOptions.indexOf(savedFirmware) !== -1) fwSelect.value = savedFirmware;
+
+    var modelRow = $("model-row");
+    var modelChoiceButtons = document.querySelectorAll(".model-choice");
+    var modelValues = ["pro"];
+    var selectedModel = "pro";
+    var proDmemCard = $("pro-dmem-card");
+    function updateProDmemNotice() {
+        if (!proDmemCard) return;
+        proDmemCard.hidden = !(key === "14.04" && supported
+          && fwSelect.value === "14.04" && selectedModel === "pro");
+    }
+    var savedModel = "pro";
+    try { savedModel = localStorage.getItem("b33-goldhen-console-model"); } catch (e) {}
+    var requestedModel = params.get("model");
+    selectedModel = "pro";
+    function renderModelChoices() {
+        for (var mi = 0; mi < modelChoiceButtons.length; mi++) {
+            var choice = modelChoiceButtons[mi];
+            var active = choice.getAttribute("data-model") === selectedModel;
+            choice.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+    }
+    function chooseModel(value) {
+        if (modelValues.indexOf(value) === -1) return;
+        selectedModel = value;
+        renderModelChoices();
+        try { localStorage.setItem("b33-goldhen-console-model", selectedModel); } catch (e) {}
+        updateProDmemNotice();
+        updateFirmwareChoice();
+    }
+    modelRow.className = "model-row";
+    renderModelChoices();
+    for (var mc = 0; mc < modelChoiceButtons.length; mc++) {
+        modelChoiceButtons[mc].addEventListener("click", function () {
+            chooseModel(this.getAttribute("data-model"));
+        }, false);
+    }
+
+    function updateFirmwareChoice() {
+        var selected = fwSelect.value;
+        var modelAvailable = key === "14.04" && supported && selected === "14.04";
+        modelRow.className = modelAvailable ? "model-row visible" : "model-row";
+        updateProDmemNotice();
+        set("v-selected", selected || "—", selected ? "ok" : "dim");
+        var mismatch = !!(key && supported && selected !== key);
+        var modelMissing = key === "14.04" && supported && selected === "14.04" && !selectedModel;
+        var hint = $("selection-note");
+        if (mismatch) {
+            hint.textContent = "Detected firmware does not match 14.04.";
+            hint.className = "selection-note warn";
+        } else if (modelMissing) {
+            hint.textContent = "PS4 Pro required.";
+            hint.className = "selection-note warn";
+        } else if (key && selected === key) {
+            hint.textContent = "Firmware verified.";
+            hint.className = "selection-note ok";
+        } else {
+            hint.textContent = "Firmware 14.04 required.";
+            hint.className = "selection-note dim";
+        }
+        var buttons = $("btn-container").querySelectorAll("button");
+        for (var i = 0; i < buttons.length; i++) buttons[i].disabled = mismatch || modelMissing;
+        if (buttons.length && (buttons[0].textContent.indexOf("GoldHEN") === 0
+            || buttons[0].textContent.indexOf("Launch GoldHEN") === 0)) {
+            buttons[0].textContent = key === "14.04" && selectedModel === "pro"
+              ? "Launch GoldHEN 19.3" : "GoldHEN 19.3";
+        }
+        updateProDmemNotice();
+        if (mismatch) setState("Firmware mismatch", "warn");
+        else if (modelMissing) setState("PS4 Pro required", "warn");
+        else if (supported && $("picker").style.display === "block") setState("Ready", "ok");
+        try { localStorage.setItem("b33-goldhen-firmware", selected); } catch (e) {}
+    }
+    fwSelect.addEventListener("change", updateFirmwareChoice, false);
+
+    set("v-fw", key || "Not PS4", key ? "ok" : "err");
+    set("v-sup", supported ? "Supported" : "Unsupported", supported ? "ok" : "err");
+    updateFirmwareChoice();
+
+    function go(payload) {
+        if (!supported || key !== "14.04") return;
+        payload = "goldhen";
+        setState("Launching loader...", "warn");
+        try { localStorage.removeItem("b33-goldhen-launch-status"); } catch (e) {}
+        var options = new URLSearchParams("");
+        options.delete("launch");
+        if (payload) options.set("payload", payload);
+        var modelForLaunch = key === "14.04" && fwSelect.value === "14.04"
+          ? selectedModel : "";
+        if (modelForLaunch) options.set("model", modelForLaunch);
+        else options.delete("model");
+        var proDmemAuto = key === "14.04"
+          && supported && fwSelect.value === "14.04" && modelForLaunch === "pro";
+        if (proDmemAuto) {
+            options.set("pro_dmem_manual", "1");
+            options.set("pro_dmem_auto", "1");
+        } else {
+            options.delete("pro_dmem_manual");
+            options.delete("pro_dmem_auto");
+        }
+        options.set("log", "1");
+        options.set("launch", "1");
+        var query = options.toString();
+        location.replace("load.html" + (query ? "#" + query : ""));
+    }
+
+    function showPicker(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        updateProDmemNotice();
+        container.innerHTML = "";
+
+        if (!isSupported) {
+            setState("Unsupported firmware", "err");
+            ptitle.textContent = "Unsupported (" + (key || "unknown") + ")";
+
+            set("v-st", "Unsupported firmware", "err");
+        } else {
+            setState("Ready", "ok");
+            var proDmemPro = key === "14.04" && selectedModel === "pro";
+            ptitle.textContent = proDmemPro
+              ? "PS4 Pro only"
+              : "Launch GoldHEN 19.3 (press X)";
+
+            /* ── GoldHEN (default, always focused first) ── */
+            var btnGH = document.createElement("button");
+            btnGH.className = "btn";
+            btnGH.textContent = proDmemPro ? "Launch GoldHEN 19.3" : "GoldHEN 19.3";
+            btnGH.setAttribute("tabindex", "1");
+            btnGH.setAttribute("data-payload", "goldhen");
+            btnGH.onclick = function () { go("goldhen"); };
+
+            container.appendChild(btnGH);
+            updateFirmwareChoice();
+
+            /*
+             * Focus GoldHEN immediately. Pressing X on the PS4 controller
+             * fires the focused button immediately.
+             */
+            if (key === "14.04" && supported && !selectedModel && modelChoiceButtons.length)
+                modelChoiceButtons[0].focus();
+            else btnGH.focus();
+
+            var note = $("note");
+            if (note) { note.textContent = ""; }
+
+        }
+    }
+
+    function promptReload() {
+        setState("Update available", "warn");
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        ptitle.textContent = "Cache updated";
+        container.innerHTML = "";
+
+        var btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = "Reload page";
+        btn.onclick = function () { location.reload(); };
+        container.appendChild(btn);
+        btn.focus();
+    }
+
+    var ac = window.applicationCache;
+    var cacheRevision = "pro1404-1";
+    var cacheWasSaved = false;
+    try { cacheWasSaved = localStorage.getItem("pro1404-cache-revision") === cacheRevision; } catch (e) {}
+
+    function cacheReady() {
+        cacheWasSaved = true;
+        try { localStorage.setItem("pro1404-cache-revision", cacheRevision); } catch (e) {}
+        setCache("Cached — ready offline", true);
+        showPicker(supported);
+    }
+    function cacheChecking() {
+        setCache(cacheWasSaved ? "Cached — checking for updates" : "Saving offline cache...", cacheWasSaved);
+        if (!cacheWasSaved) $("picker").style.display = "none";
+    }
+    function cacheError() {
+        if (ac.status === ac.IDLE) return cacheReady();
+        setCache("Cache unavailable — reconnect and reload", false);
+        showPicker(supported);
+    }
+    function cacheUpdated() {
+        try {
+            ac.swapCache();
+            setCache("Cache updated — reloading", true);
+            setTimeout(function () { location.reload(); }, 50);
+        } catch (e) {
+            setCache("Cache updated — reload page", true);
+            promptReload();
+        }
+    }
+    function cacheDownloading() {
+        setCache(cacheWasSaved ? "Cached — updating" : "Saving offline cache...", cacheWasSaved);
+        if (!cacheWasSaved) $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache("Offline cache unsupported", false);
+        showPicker(supported);
+    } else {
+        ac.addEventListener("checking",    cacheChecking, false);
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+            if (e && e.total) setCache("Offline cache " + Math.round(e.loaded / e.total * 100) + "%", false);
+        }, false);
+        ac.addEventListener("cached",      cacheReady,    false);
+        ac.addEventListener("noupdate",    cacheReady,    false);
+        ac.addEventListener("updateready", cacheUpdated,  false);
+        ac.addEventListener("error",       cacheError,    false);
+        ac.addEventListener("obsolete",    cacheError,    false);
+
+        if      (ac.status === ac.UPDATEREADY)  cacheUpdated();
+        else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
+        else if (ac.status === ac.CHECKING)    cacheChecking();
+        else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else if (ac.status === ac.IDLE) cacheReady();
+        else {
+            cacheChecking();
+            try { ac.update(); } catch (e) { cacheError(); }
+        }
+    }
+})();
+</script></body></html>
