@@ -1,0 +1,59 @@
+.cache-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 2rem;
+}
+
+.cache-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.cache-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.55);
+    min-height: 1.5em;
+}
+
+.progress-bar-wrap {
+    width: 280px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    border-radius: 9999px;
+    transition: width 0.3s ease;
+}
+
+#cacheFrame {
+    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+/* HR Repair cache branding, native cache events. */
+.cache-screen{gap:8px;box-sizing:border-box;padding:22px;min-height:0;height:100vh}
+.hr-cache-logo{width:110px;height:100px;object-fit:contain;margin-bottom:8px}
+.hr-cache-name{font-family:Arial,sans-serif;font-weight:900;font-size:29px;letter-spacing:2px;color:#fff;text-shadow:0 0 15px #197aff}
+.hr-cache-name span{color:#28a9ff}
+.cache-title{font-size:22px;color:#dbeeff;margin:14px 0 0}
+.hr-cache-ar{color:#9bd6ff;font-size:15px;line-height:1.4;text-align:center}
+.progress-bar-wrap{width:320px;max-width:75vw;height:10px;margin:15px 0 7px;background:#1b304d}
+.progress-bar-fill{background:#35b5ff}
+.cache-subtitle{font-size:15px;color:#e0eeff;min-height:20px}
