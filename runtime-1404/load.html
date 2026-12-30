@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="it" manifest="cache.appcache">
 <head>
   <meta charset="utf-8" />
@@ -38,10 +38,11 @@
     @media(max-width:600px){#brand{height:60px;padding-inline:17px;font-size:9px}#brand .brand-sep{font-size:7px}body.log #wrap{margin:18px 12px;padding:16px}body.log #out{max-height:calc(100vh - 160px);font-size:10px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important}}
   </style>
+<link rel="stylesheet" href="hr-skin.css">
 </head>
 <body>
-  <header id="brand"><span class="brand-mark" aria-hidden="true"><span>Big Megoo </span></span><span>Big Megoo  <b>Gamer Zone 01003810764</b></span><span class="brand-sep">PS4 HOST · 13.XX — 14.05</span></header>
-  <div id="spin" role="status" aria-label="Loader in esecuzione"></div>
+  <header id="brand"><div class="hr-runtime-brand"><img src="hr-assets/logo.png" alt="HR Repair Tunisia"><div class="hr-brand-name">HR REPAIR <b>TUNISIA</b></div><div class="hr-support" lang="ar" dir="rtl">يدعم إصدارات PS4 من 5.05 إلى 14.05</div><div class="hr-support">Supports PS4 Firmware 5.05 to 14.05</div></div></header>
+  <div class="hr-runtime-choice"><strong>GoldHEN</strong><span>14.04</span></div><div id="spin" role="status" aria-label="Loader in esecuzione"></div>
   <div id="loader-hint">Caricamento in corso · non ricaricare la pagina</div>
   <div id="msg" role="alert">Riavvia la console</div>
   <div id="success" role="status">
@@ -49,7 +50,7 @@
     <div id="success-label">Avvio completato</div>
     <div id="success-sub">B33 GOLDHEN · CONSOLE PRONTA</div>
   </div>
-  <div id="wrap"><div id="result" role="status" aria-live="assertive"></div><div id="state"></div><div id="out"></div></div><script>
+  <div id="hr-runtime-feedback" role="status" aria-live="polite"><span id="hr-feedback-en">Preparing…</span><span id="hr-feedback-ar" dir="rtl" lang="ar">جارٍ التحضير…</span></div><div id="wrap"><div id="result" role="status" aria-live="assertive"></div><div id="state"></div><div id="out"></div></div><script>
       var launchParams = new URLSearchParams(location.search || location.hash.slice(1));
       if (launchParams.get("launch") !== "1") {
         window.__B33_RETURN_HOME__ = true;
@@ -439,5 +440,5 @@
         }
       }
     </script>
-  </body>
+  <script src="hr-feedback.js"></script></body>
 </html>

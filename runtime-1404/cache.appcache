@@ -1,7 +1,13 @@
 CACHE MANIFEST
-# PS4 Pro 14.04 edition rev 1
+# HR Repair presentation rev 35
 
 CACHE:
+hr-skin.css
+hr-feedback.js
+hr-assets/logo.png
+hr-assets/wallpaper.jpg
+hr-assets/ps-start.svg
+
 ./
 index.html
 load.html

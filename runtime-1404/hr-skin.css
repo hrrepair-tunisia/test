@@ -1,0 +1,36 @@
+
+/* HR Repair presentation only. */
+html,body{height:100%;margin:0;color:#eff7ff;background:#041024!important;font-family:Arial,sans-serif}
+body{background-image:linear-gradient(rgba(2,8,20,.70),rgba(2,8,20,.79)),url("hr-assets/wallpaper.jpg")!important;background-position:center!important;background-size:cover!important;background-attachment:fixed!important}
+.hr-runtime-brand{text-align:center;width:100%;padding:0;margin:0 auto;color:#fff}
+.hr-runtime-brand img{width:84px;height:80px;object-fit:contain;display:block;margin:0 auto 5px;filter:drop-shadow(0 0 12px #087fdc)}
+.hr-brand-name{font-weight:900;font-size:27px;letter-spacing:2px;line-height:1.15;text-shadow:0 0 12px #088cff}.hr-brand-name b{color:#26acff}
+.hr-support{font-size:14px;line-height:1.4;font-weight:bold;color:#c9e9ff}
+body.hr-entry{padding:0!important}
+.hr-entry main{background:transparent!important;border:0!important;border-radius:0!important;max-width:800px;width:100%;min-height:100vh;margin:0 auto!important;text-align:center;padding:40px 14px!important;box-shadow:none!important}
+.hr-entry main>header{display:none!important}
+.hr-entry .status-grid{width:310px;max-width:90%;margin:6px auto 4px;font-size:13px;text-align:left}
+.hr-entry .status-grid td{border-bottom:0;padding:2px 3px;font-size:13px}
+.hr-entry .status-grid tr:nth-child(2),.hr-entry .status-grid tr:nth-child(3){display:none}
+.hr-entry #selection-note{margin:3px auto 8px!important;color:#b9d9f0;font-size:13px}
+.hr-entry #picker{min-height:175px;margin:6px auto 0}
+.hr-entry #picker-title{display:none}
+.hr-entry #btn-container .btn{width:132px!important;height:132px!important;padding:0!important;border-radius:50%!important;border:1px solid #329cf0!important;background:radial-gradient(circle at 35% 28%,#164d8b,#030e21 70%)!important;color:transparent!important;font-size:0!important;box-shadow:0 0 24px rgba(25,130,255,.25);position:relative}
+.hr-entry #btn-container .btn[data-payload="goldhen"]:before{content:"";display:block;width:70px;height:70px;margin:auto;background:center/contain no-repeat url("hr-assets/ps-start.svg")}
+.hr-entry #btn-container .btn[data-payload="goldhen"]:after{content:"START";position:absolute;left:0;right:0;top:100%;margin-top:7px;font:bold 18px Arial;color:#fff}
+.hr-entry #btn-container .btn:not([data-payload="goldhen"]):after{content:"Reload";font:bold 17px Arial;color:#fff}
+.hr-entry #btn-container .btn:focus{outline:2px solid #72c9ff!important;outline-offset:3px}
+.hr-entry .hr-compatibility-note{margin:7px auto 0;padding:6px 14px;width:180px;background:#0d223d;border:1px solid #2d9aff;border-radius:9px;color:#a9dcff;text-align:center;font:bold 15px Arial}
+.hr-entry footer{padding:10px;margin:4px auto;font-size:11px;opacity:.7}
+#brand{display:block!important;height:auto!important;margin:0 auto!important;padding:40px 12px 0!important;background:transparent!important;border:0!important;letter-spacing:normal!important;text-transform:none!important}
+#spin,body.log #spin{display:block!important;width:58px;height:58px;margin:-29px 0 0 -29px;border:5px solid rgba(65,186,255,.22);border-top-color:#54c4ff;border-right-color:#2589ff;box-shadow:0 0 18px #1b79bd55;position:absolute;top:48%;left:50%}
+#hr-runtime-feedback{position:absolute;top:calc(48% + 43px);left:0;right:0;text-align:center;font-size:18px;line-height:1.45;color:#8fd0ff;font-weight:bold}
+#hr-runtime-feedback span{display:block}
+.hr-runtime-choice{position:absolute;top:calc(48% + 120px);left:0;right:0;text-align:center;color:#c6e9ff}
+.hr-runtime-choice strong,.hr-runtime-choice span{display:block;margin:4px}
+.hr-runtime-choice strong{display:inline-block;padding:8px 22px;border:1px solid #309cff;border-radius:9px;background:#0d223d}
+#loader-hint,body.log #wrap,body.done #success,body.fail #msg{display:none!important}
+html[data-hr-state="success"] #spin,html[data-hr-state="failed"] #spin{display:none!important}
+html[data-hr-state="success"] #hr-runtime-feedback{color:#7cedac}
+html[data-hr-state="failed"] #hr-runtime-feedback{color:#ff9b9f}
+@media(max-height:600px){.hr-runtime-brand img{width:64px;height:59px}.hr-brand-name{font-size:22px}.hr-entry main{padding-top:16px!important}#brand{padding-top:16px!important}}
