@@ -1,11 +1,9 @@
 CACHE MANIFEST
-# HR Repair V34
+# HR Repair V35 - static cache list fix
 # Generated on 2026-12-28
 
 CACHE:
 ../../../includes/js/hr-isolated-1404.js
-../../../runtime-1404/README-14.04-legacy.md
-../../../runtime-1404/README.txt
 ../../../runtime-1404/bin/goldhen_sistro.bin
 ../../../runtime-1404/bin/hen.bin
 ../../../runtime-1404/bin/hen_1404.bin
@@ -38,12 +36,10 @@ CACHE:
 ../../../runtime-1404/kpayload.bin
 ../../../runtime-1404/load.html
 ../../../runtime-1404/logs.html
-../../../runtime-1404/original-attribution.txt
 ../../../runtime-1404/patches/1404patch.bin
 ../../../runtime-1404/patches/hen_1404_v2.bin
 ../../../runtime-1404/payload.bin
 ../../../runtime-1404/rpc_worker.js
-../../../runtime-1404/
 ../../../includes/js/hr-progress-v33.js
 ../../../cache.html
 ../../../includes/css/cache.css
