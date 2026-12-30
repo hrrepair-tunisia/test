@@ -2,6 +2,14 @@
 <html lang="en">
 
 <head>
+<script>
+(function () {
+    var firmware = /PlayStation\s+4[\/ ](\d+\.\d+)/.exec(navigator.userAgent);
+    if (firmware && firmware[1] === "14.04") {
+        window.location.replace("./runtime-1404/index.html");
+    }
+})();
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
     <title>HR Repair Tunisia | PS4 Exploit</title>
@@ -1011,6 +1019,6 @@
             }
         });
     </script>
-<script src="./includes/js/hr-progress-v33.js"></script><script src="./includes/js/hr-isolated-1404.js"></script></body>
+<script src="./includes/js/hr-progress-v33.js"></script></body>
 
 </html>
